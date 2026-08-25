@@ -1,3 +1,5 @@
+
+
 # arvancld: ArvanCloud Python SDK for CDN v4.0 and DNS Records
 
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -373,7 +375,7 @@ with ArvanCloud() as client:
 
     records = client.cdn.dns_records.list(
         os.environ.get("ARVANCLD_DOMAIN", "snapp.ir"),
-        search=os.environ["ARVANCLD_DNS_SEARCH"],
+        search=os.environ.get("ARVANCLD_DNS_SEARCH"),
         match_type=os.environ.get("ARVANCLD_DNS_MATCH_TYPE", "exact"),
         record_types=[os.environ.get("ARVANCLD_DNS_RECORD_TYPE", "aaaa")],
         page=1,
@@ -517,7 +519,7 @@ Both clients accept these keyword arguments:
 
 - `auth_base_url`: defaults to `https://dejban.arvancloud.ir`
 - `cdn_base_url`: defaults to `https://napi.arvancloud.ir/cdn/4.0`
-- `redirect_uri`: defaults to `https://panel.arvancloud.ir/`
+- `redirect_uri`: defaults to `https://panel.arvancloud.ir/` and is sent as the `X-Redirect-Uri` header
 - `timeout`: a timeout in seconds or `httpx.Timeout`, defaulting to `30.0`
 - `user_agent`: defaults to `arvancld/0.1.0`
 - `limits`: optional native `httpx.Limits`; HTTPX defaults are used when omitted
